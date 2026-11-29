@@ -258,7 +258,7 @@ $("#bookForm").addEventListener("submit", e => {
   if(bookings.some(b => b.date === date && b.time === slot && b.status !== "Cancelled")){ renderSlots(); return say(m, "That slot was just taken. Pick another time.", false); }
   bookings.push({id: Date.now(), name, mob, item, date, time: slot, note: $("#bNote").value.trim(), status: "Pending"});
   set("pp_bookings", bookings);
-  say(m, `Thank you, ${name}. Your request for ${label(slot)} on ${date} is received. We will confirm on ${mob}.`, true);
+  say(m, `Thank you ${name}. Your request for ${label(slot)} on ${date} is received. We will confirm on ${mob} And also make a call after conforming the booking .`, true);
   $("#bookForm").reset(); renderSlots();
 });
 
